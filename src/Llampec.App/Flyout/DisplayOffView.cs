@@ -68,7 +68,7 @@ public sealed class DisplayOffView : StackPanel, IDisposable
                 {
                     if (row.Monitor is { } monitor)
                     {
-                        await _monitors.SetPowerAsync([monitor], on);
+                        await _monitors.SetPowerAsync(new[] { monitor }, on);
                         // A monitor that stays without a signal needs the connection rebuilt.
                         if (on) await App.Current.MonitorRecovery.RecoverAsync(force: false, justWoken: true);
                     }

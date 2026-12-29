@@ -119,7 +119,7 @@ public sealed class LogitechMouseView : StackPanel, IDisposable
         _apply.Click += async (_, _) => await ApplyAsync();
         if (_service is not null) _service.Changed += OnServiceChanged;
         var active = _service?.Status.Device;
-        PopulateDevices(active is null ? [] : [active]);
+        PopulateDevices(active is null ? Array.Empty<LogitechMouseDevice>() : new[] { active });
         RefreshStatus();
         ShowMessage(null);
     }

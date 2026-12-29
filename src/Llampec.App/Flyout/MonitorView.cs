@@ -119,7 +119,7 @@ public sealed class MonitorView : StackPanel, IDisposable
             {
                 if (_updating) return;
                 power.IsEnabled = false;
-                await _service.SetPowerAsync([monitor], power.IsOn);
+                await _service.SetPowerAsync(new[] { monitor }, power.IsOn);
                 if (power.IsOn) await App.Current.MonitorRecovery.RecoverAsync(force: false, justWoken: true);
                 if (!_disposed) power.IsEnabled = true;
             };
