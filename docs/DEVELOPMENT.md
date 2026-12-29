@@ -92,6 +92,9 @@ feature's document records what was measured and what is still open.
 
 ## Validation records
 
+- **2026-12-29, ARM64, 0.2.0-beta.2:** switching Dark mode from Llampec with ZapFast
+  open and set to follow the system now leaves both in the same mode; with beta.1
+  ZapFast always ended up in the opposite one. Checked by hand on a development build.
 - **2026-11-16, ARM64 (Surface, build 28000, .NET SDK 10.0.404), 0.2.0-beta.1:** after
   the update to Windows App SDK 2.6.5 and the idle changes, 554 Core tests passed (1
   opt-in skipped) and the Always on Top smoke test passed 89 native checks; CI built

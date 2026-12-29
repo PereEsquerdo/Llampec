@@ -38,11 +38,21 @@ public static class SystemTheme
         key.SetValue(AppsUseLightThemeValue, value, RegistryValueKind.DWord);
         key.SetValue(SystemUsesLightThemeValue, value, RegistryValueKind.DWord);
 
-        // SendMessageTimeout, not SendMessage: a hung top-level window elsewhere on the desktop can't
-        // block this call forever, and nothing here needs the reply.
+        // Twice on purpose. Some apps (those built on winit, such as ZapFast) ask uxtheme for the mode while
+        // handling the message, before Windows has refreshed the value cached in their process, so after a
+        // single broadcast they stay one change behind: always the opposite mode. The call is synchronous,
+        // so the second broadcast arrives once they have handled the first and finds the new value.
+        BroadcastColorChange();
+        BroadcastColorChange();
+    }
+
+    /// <summary>
+    /// SendMessageTimeout, not SendMessage: a hung top-level window elsewhere on the desktop can't
+    /// block this call forever, and nothing here needs the reply.
+    /// </summary>
+    private static void BroadcastColorChange() =>
         User32.SendMessageTimeout(User32.HWND_BROADCAST, User32.WM_SETTINGCHANGE, 0,
             "ImmersiveColorSet", User32.SMTO_ABORTIFHUNG, 3000, out _);
-    }
 
     /// <summary>
     /// The Windows accent color as 0xRRGGBB: the documented UISettings Accent value that apps use

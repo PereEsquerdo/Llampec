@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.0-beta.2 — 2026-12-29
+
+- **Dark mode** and its schedule announce the change to Windows twice. Apps that read
+  the mode while handling the first message, before Windows has refreshed the value
+  cached in their process, stayed one change behind and always showed the opposite
+  mode. Seen with ZapFast set to follow the system.
+
 ## 0.2.0-beta.1 — 2026-11-16
 
 The first beta: every module from the alphas, plus External monitor and Agentic work,
