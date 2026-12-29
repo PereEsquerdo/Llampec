@@ -42,5 +42,7 @@ jobs:
       - uses: actions/upload-artifact@v7
         with:
           name: Llampec-${{ matrix.rid }}
-          path: publish/*.zip
+          path: |
+            publish/*.zip
+            publish/*-setup.exe
           if-no-files-found: error
